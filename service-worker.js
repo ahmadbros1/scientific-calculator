@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scientific-calculator-v2";
+const CACHE_NAME = "scientific-calculator-v3";
 
 const FILES_TO_CACHE = [
     "./",
@@ -7,13 +7,12 @@ const FILES_TO_CACHE = [
     "./style.css",
     "./script.js",
     "./manifest.json",
-    "./icon-192.png",
-    "./icon-512.png"
+    "./maskable-icon-192.png",
+    "./maskable-icon-512.png"
 ];
 
 // Install Service Worker
 self.addEventListener("install", event => {
-
     event.waitUntil(
         caches.open(CACHE_NAME).then(cache => {
             return cache.addAll(FILES_TO_CACHE);
@@ -21,12 +20,10 @@ self.addEventListener("install", event => {
     );
 
     self.skipWaiting();
-
 });
 
 // Activate Service Worker
 self.addEventListener("activate", event => {
-
     event.waitUntil(
         caches.keys().then(keys => {
             return Promise.all(
@@ -38,12 +35,10 @@ self.addEventListener("activate", event => {
     );
 
     self.clients.claim();
-
 });
 
 // Offline Fetch
 self.addEventListener("fetch", event => {
-
     if (event.request.method !== "GET") return;
 
     event.respondWith(
@@ -51,5 +46,4 @@ self.addEventListener("fetch", event => {
             return cachedResponse || fetch(event.request);
         })
     );
-
 });
